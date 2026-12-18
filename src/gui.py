@@ -13,7 +13,7 @@ from training import make_single_env
 
 
 def qvec2rotmat(qvec):
-    return Rotation.from_quat(qvec).as_matrix()
+    return Rotation.from_quat(np.asarray(qvec)[[1, 2, 3, 0]]).as_matrix()
 
 
 def get_c2w(camera):
@@ -129,7 +129,7 @@ class ViserGUI:
                 client.camera.position = np.array([x, y, z])
                 client.camera.wxyz = Rotation.from_euler(
                     "xyz", np.array([roll, pitch, yaw]), degrees=True
-                ).as_quat(False)
+                ).as_quat()[[3, 0, 1, 2]]
 
     def update(self):
         if self.need_update:
@@ -141,7 +141,7 @@ class ViserGUI:
                     client.camera.position = np.array([-y, x, z])
                     client.camera.wxyz = Rotation.from_euler(
                         "xyz", np.array([roll, yaw, pitch]), degrees=True
-                    ).as_quat(False)
+                    ).as_quat()[[3, 0, 1, 2]]
 
                 # self.env.vc.reset_view(pose=c2w)
                 img = self.env.render()
